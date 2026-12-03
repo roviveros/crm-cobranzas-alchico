@@ -76,3 +76,11 @@ Los permisos se aplican en la base de datos (Row Level Security), no solo en la 
 ## Respaldo
 
 Supabase › **Table Editor › docs** permite exportar los datos a CSV. En el plan gratuito, un proyecto sin uso durante 7 días se pausa y se reactiva desde el panel.
+
+## Mantener activo
+
+Para que el proyecto no se pause, la tarea **Mantener Supabase activo** (`.github/workflows/mantener-activo.yml`) consulta la base todos los días a las 08:17 (hora de Paraguay) mediante la función `public.keep_alive()`, que solo devuelve la hora del servidor.
+
+- Se puede ver o ejecutar a mano en la pestaña **Actions** del repositorio › *Mantener Supabase activo* › **Run workflow**.
+- Si falla, GitHub envía un correo; revisar en Supabase si el proyecto quedó pausado y reactivarlo con **Restore project**.
+- GitHub desactiva las tareas programadas de un repositorio sin cambios durante 60 días; si eso pasa, aparece un aviso en **Actions** con el botón **Enable workflow**.

@@ -103,3 +103,18 @@ grant execute on function public.es_admin() to authenticated;
 --   update public.perfiles set rol = 'duena', nombre = 'Rocío'
 --   where email = 'TU-CORREO@ejemplo.com';
 -- =====================================================================
+
+-- =====================================================================
+-- Mantener activo (plan gratuito): la tarea diaria de GitHub Actions
+-- (.github/workflows/mantener-activo.yml) llama a esta función.
+-- Solo devuelve la hora del servidor; no lee datos del CRM.
+-- =====================================================================
+create or replace function public.keep_alive()
+returns timestamptz
+language sql
+stable
+set search_path = ''
+as $$ select now(); $$;
+
+revoke all on function public.keep_alive() from public;
+grant execute on function public.keep_alive() to anon, authenticated;
